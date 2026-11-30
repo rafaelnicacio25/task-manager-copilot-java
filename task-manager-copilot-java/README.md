@@ -84,11 +84,20 @@ Exemplo com curl:
 ```bash
 curl -i -X POST http://localhost:8080/api/tasks \
   -H "Content-Type: application/json" \
-  -d '{"title":"Estudar Copilot","description":"Concluir o laboratório","status":"PENDING"}'
+  -d '{"title":"Estudar Copilot","description":"Concluir o laboratório","status":"PENDING","priority":"MEDIUM"}'
 
 curl -i http://localhost:8080/api/tasks
 ```
 Teste também título com menos de 3 caracteres e confirme o retorno HTTP 400.
+Toda tarefa deve informar prioridade `LOW`, `MEDIUM` ou `HIGH`. Para filtrar:
+
+```text
+GET /api/tasks?title=copilot
+GET /api/tasks?status=PENDING
+GET /api/tasks?title=copilot&status=PENDING
+```
+
+A busca por título procura trechos do texto e não diferencia maiúsculas de minúsculas.
 
 ## Passo 7: mudança orientada por plano
 Requisito: adicionar prioridade `LOW`, `MEDIUM`, `HIGH`.
